@@ -1,18 +1,28 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
+import ToDoItem from "./ToDoItem";
 
 function App() {
+  const [inputText, setInputText] = useState("");
+  const [items, setItems] = useState([]);
 
-  const [task, setTask] = useState("");
-  const [addTaskList, setAddTaskList] = useState([]);
-
-  function handleSetTask(event){
-    const inputTask = event.target.value;
-    setTask(inputTask);
+  function handleChange(event) {
+    const newValue = event.target.value;
+    setInputText(newValue);
   }
 
-  function handleSetAddTaskList(task){
-    setAddTaskList(prevList => [...prevList, task]);
-    setTask("")
+  function addItem() {
+    setItems(prevItems => {
+      return [...prevItems, inputText];
+    });
+    setInputText("");
+  }
+
+  function deleteItem(id) {
+    setItems(prevItems => {
+      return prevItems.filter((item, index) => {
+        return index !== id;
+      });
+    });
   }
 
   return (
@@ -21,14 +31,21 @@ function App() {
         <h1>To-Do List</h1>
       </div>
       <div className="form">
-        <input onChange={handleSetTask} type="text" value={task}/>
-        <button onClick={()=>{handleSetAddTaskList(task)}}>
+        <input onChange={handleChange} type="text" value={inputText} />
+        <button onClick={addItem}>
           <span>Add</span>
         </button>
       </div>
       <div>
         <ul>
-          {addTaskList.map(task =>{return <li>{task}</li>})} 
+          {items.map((todoItem, index) => (
+            <ToDoItem
+              key={index}
+              id={index}
+              text={todoItem}
+              onChecked={deleteItem}
+            />
+          ))}
         </ul>
       </div>
     </div>
