@@ -1,14 +1,16 @@
 import React from "react";
 
+// Clicking a task marks it done and removes it from the list
 function ToDoItem(props) {
   return (
-    <div
+    <li
       onClick={() => {
         props.onChecked(props.id);
       }}
+      title="Click to mark as done"
     >
-      <li>{props.text}</li>
-    </div>
+      {props.text}
+    </li>
   );
 }
 
