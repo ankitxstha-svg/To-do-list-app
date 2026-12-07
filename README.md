@@ -2,7 +2,7 @@
 
 A simple to-do list built with **React** and hooks. Add tasks, click a task to mark it done and remove it. Tasks are saved in the browser, so they're still there after a refresh.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** https://to-do-list-app-two-swart.vercel.app/
 
 <!-- Add a screenshot: create a /screenshots folder, then uncomment
 ![To-do app](screenshots/todo.png)
